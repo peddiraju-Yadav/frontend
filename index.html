@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gurajal Hospital - Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🏥 Gurajal Hospital</h1>
+        <nav>
+            <button class="tab-btn active" data-tab="patients">Patients</button>
+            <button class="tab-btn" data-tab="doctors">Doctors</button>
+            <button class="tab-btn" data-tab="appointments">Appointments</button>
+            <button class="tab-btn" data-tab="tests">Medical Tests</button>
+            <button id="logoutBtn" class="tab-btn logout-btn">Logout</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- PATIENTS TAB -->
+        <section id="patients" class="tab-content active">
+            <h2>Patients</h2>
+            <form id="patientForm">
+                <input type="hidden" id="patientId">
+                <input type="text" id="patientName" placeholder="Name" required>
+                <input type="number" id="patientAge" placeholder="Age" required>
+                <select id="patientGender">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+                <input type="text" id="patientPhone" placeholder="Phone">
+                <input type="text" id="patientDisease" placeholder="Disease/Condition">
+                <button type="submit">Add / Update Patient</button>
+            </form>
+            <table id="patientTable">
+                <thead>
+                    <tr><th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Phone</th><th>Disease</th><th>Actions</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <!-- DOCTORS TAB -->
+        <section id="doctors" class="tab-content">
+            <h2>Doctors</h2>
+            <form id="doctorForm">
+                <input type="hidden" id="doctorId">
+                <input type="text" id="doctorName" placeholder="Name" required>
+                <input type="text" id="doctorSpecialization" placeholder="Specialization" required>
+                <input type="text" id="doctorPhone" placeholder="Phone">
+                <label><input type="checkbox" id="doctorAvailable" checked> Available</label>
+                <button type="submit">Add / Update Doctor</button>
+            </form>
+            <table id="doctorTable">
+                <thead>
+                    <tr><th>ID</th><th>Name</th><th>Specialization</th><th>Phone</th><th>Available</th><th>Actions</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <!-- APPOINTMENTS TAB -->
+        <section id="appointments" class="tab-content">
+            <h2>Appointments</h2>
+            <form id="appointmentForm">
+                <select id="appointmentPatient" required></select>
+                <select id="appointmentDoctor" required></select>
+                <input type="date" id="appointmentDate" required>
+                <button type="submit">Book Appointment</button>
+            </form>
+            <table id="appointmentTable">
+                <thead>
+                    <tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+        <!-- MEDICAL TESTS TAB -->
+        <section id="tests" class="tab-content">
+            <h2>Medical Test Results</h2>
+
+            <div class="search-bar">
+                <input type="text" id="testSearchInput" placeholder="Search by patient name (e.g., John)">
+                <button id="testSearchBtn">Search</button>
+                <button id="testShowAllBtn">Show All</button>
+            </div>
+
+            <form id="testForm">
+                <select id="testPatient" required></select>
+                <select id="testType" required>
+                    <option value="Eye Test">Eye Test</option>
+                    <option value="Blood Pressure">Blood Pressure (BP)</option>
+                    <option value="Sugar Test">Sugar Test</option>
+                    <option value="X-Ray">X-Ray</option>
+                    <option value="Blood Test">Blood Test</option>
+                    <option value="ECG">ECG</option>
+                    <option value="Other">Other</option>
+                </select>
+                <input type="text" id="testResult" placeholder="Result (e.g., 6/6, 120/80 mmHg)" required>
+                <input type="text" id="testNotes" placeholder="Notes (optional)">
+                <input type="date" id="testDate" required>
+                <button type="submit">Add Test Result</button>
+            </form>
+
+            <table id="testTable">
+                <thead>
+                    <tr><th>ID</th><th>Patient</th><th>Test Type</th><th>Result</th><th>Notes</th><th>Date</th><th>Actions</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script>
+        // Simple front-end route guard: redirect to login if not logged in.
+        if (sessionStorage.getItem("hms_logged_in") !== "true") {
+            window.location.href = "login.html";
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
